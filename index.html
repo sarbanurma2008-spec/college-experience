@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>College Experience</title>
+<meta name="claude:search" content="Платформа на русском, где студенты колледжа делятся конспектами, советами и опытом. Можно искать материалы, публиковать, задавать вопросы и комментировать. Вымышленные демо-примеры, светлая и тёмная тема.">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f5f7fb;--card:#fff;--ink:#17213d;--mute:#586385;--line:#dbe0ee;--blue:#2b47d9;--on:#fff;--c1:#ffe36e;--c2:#a8ead0;--c3:#c9c5ff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111729;--card:#1a223a;--ink:#e9ecf8;--mute:#a4aecb;--line:#303a59;--blue:#8fa2ff;--on:#111729;--c1:#665718;--c2:#1d5b46;--c3:#453f86;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#111729;--card:#1a223a;--ink:#e9ecf8;--mute:#a4aecb;--line:#303a59;--blue:#8fa2ff;--on:#111729;--c1:#665718;--c2:#1d5b46;--c3:#453f86;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Golos Text',system-ui,sans-serif}
+a{color:var(--blue);text-decoration:none}main,header{max-width:960px;margin:auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}header b{margin-right:auto;font-weight:800;font-size:19px}
+h1{font-size:clamp(32px,7vw,54px);line-height:1.08;margin:20px 0 10px;font-weight:800}h2{margin:32px 0 12px;font-size:22px}h3{margin:6px 0;font-size:18px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;color:var(--ink);overflow-wrap:anywhere}
+.tag{display:inline-block;padding:1px 9px;border-radius:4px;font-size:13px;margin-right:6px}.k1{background:var(--c1)}.k2{background:var(--c2)}.k3{background:var(--c3)}
+.mute{color:var(--mute);font-size:14px}
+input,select,textarea,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+textarea{min-height:110px}button,.btn{width:auto;cursor:pointer;display:inline-block}
+.btn,button.main{background:var(--blue);color:var(--on);border:0;border-radius:8px;padding:10px 16px;font-weight:700}
+form{display:grid;gap:10px}label.c{display:flex;gap:8px;align-items:start}label.c input{width:auto;margin-top:5px}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row>select,.row>input{flex:1 1 170px}
+.text{white-space:pre-wrap}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+body{background-image:radial-gradient(600px 380px at 8% 0,#7b5cff30,transparent),radial-gradient(500px 340px at 95% 12%,#00c2ff2b,transparent);background-repeat:no-repeat}
+h1{background:linear-gradient(90deg,var(--ink),#6a4dff,#0798d8,var(--ink));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 9s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+button,.btn,header a,.card{transition:box-shadow .2s,transform .2s,border-color .2s}
+button:hover,.btn:hover,button:focus-visible,.btn:active,button:active{transform:translateY(-2px);box-shadow:0 0 0 2px #8f7bff,0 0 22px #7b5cffcc}
+.btn,button.main{background:linear-gradient(110deg,#5b3df5,#1668d8);color:#fff}
+header a:not(.btn){padding:4px 8px;border-radius:8px}header a:not(.btn):hover{box-shadow:0 0 16px #7b5cff99}
+a.card:hover,a.card:focus-visible{transform:translateY(-4px);border-color:#8f7bff;box-shadow:0 8px 30px #7b5cff55}
+a.card{background-image:radial-gradient(220px at var(--x,-300px) var(--y,-300px),#7b5cff33,transparent)}
+.gen .tag{animation:bob 3s ease-in-out infinite alternate;padding:6px 14px;margin-bottom:6px;font-weight:700}.gen .tag:nth-child(2){animation-delay:-1s}.gen .tag:nth-child(3){animation-delay:-2s}
+@keyframes bob{from{transform:translateY(-3px) rotate(-2deg)}to{transform:translateY(4px) rotate(2deg)}}
+.confetti{position:fixed;top:-12px;width:9px;height:14px;pointer-events:none;z-index:20;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.confetti{display:none}}
+body::after{content:'';position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:radial-gradient(#7b5cff55 1.2px,transparent 1.5px);background-size:26px 26px}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}.bg span{position:absolute;font-size:clamp(34px,7vw,76px);font-weight:800;color:#7b5cff;opacity:.17;animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(24px,-36px) rotate(12deg)}}
+html{overflow-y:scroll}body{min-height:100%;overflow:visible}
+.scroll{position:fixed;right:14px;bottom:14px;padding-bottom:env(safe-area-inset-bottom,0px);display:grid;gap:8px;z-index:15}.scroll button{width:44px;height:44px;padding:0;border-radius:50%}
+:root{--a:#6d4aff;--b:#1668d8;--bt:#fff}
+html:root[data-c=gold]{--a:#ffd60a;--b:#ffb000;--bt:#111;--blue:#6f5200;--bg:#fff9dc;--card:#fff;--ink:#141200;--mute:#635c38;--line:#e8da92}
+html:root[data-c=gold][data-theme=dark]{--blue:#ffd60a;--bg:#0c0c0a;--card:#191813;--ink:#fff8d6;--mute:#bdb58b;--line:#4a431c}
+html:root[data-c=green]{--a:#047857;--b:#0f766e;--blue:#047857}html:root[data-c=green][data-theme=dark]{--blue:#4ade9f}
+html:root[data-c=red]{--a:#d61f69;--b:#c2410c;--blue:#be185d}html:root[data-c=red][data-theme=dark]{--blue:#ff8ab8}
+html:root[data-c=sea]{--a:#0e7490;--b:#1d4ed8;--blue:#0e7490}html:root[data-c=sea][data-theme=dark]{--blue:#5ee0f5}
+body{background-image:radial-gradient(600px 380px at 8% 0,color-mix(in srgb,var(--a) 22%,transparent),transparent),radial-gradient(500px 340px at 95% 12%,color-mix(in srgb,var(--b) 20%,transparent),transparent)}
+body::after{background-image:radial-gradient(color-mix(in srgb,var(--a) 35%,transparent) 1.2px,transparent 1.5px)}.bg span{color:var(--a)}
+.btn,button.main{background:linear-gradient(110deg,var(--a),var(--b));color:var(--bt)}
+h1{background-image:linear-gradient(90deg,var(--ink),var(--blue),var(--a),var(--ink))}
+button:hover,.btn:hover,button:focus-visible,.btn:active,button:active{box-shadow:0 0 0 2px var(--a),0 0 22px var(--a)}header a:not(.btn):hover{box-shadow:0 0 16px var(--a)}
+a.card:hover,a.card:focus-visible{border-color:var(--a);box-shadow:0 8px 30px color-mix(in srgb,var(--a) 40%,transparent)}a.card{background-image:radial-gradient(220px at var(--x,-300px) var(--y,-300px),color-mix(in srgb,var(--a) 22%,transparent),transparent)}
+.themes{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;align-items:center;max-width:960px;margin:auto;padding:0 16px}.themes button{width:30px;height:30px;padding:0;border-radius:50%}.themes [aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+body::after{display:none}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><span style="left:3%;top:22%">&lt;/&gt;</span><span style="right:5%;top:16%;animation-delay:-3s">🔒</span><span style="left:7%;top:72%;animation-delay:-5s">📊</span><span style="right:4%;top:62%;animation-delay:-2s">{ }</span><span style="right:28%;top:86%;animation-delay:-7s">01</span></div>
+<div class="scroll"><button aria-label="Наверх" onclick="scrollBy({top:-innerHeight*.8,behavior:'smooth'})">↑</button><button aria-label="Вниз" onclick="scrollBy({top:innerHeight*.8,behavior:'smooth'})">↓</button></div>
+<header><b><a href="#home">College Experience</a></b><a href="#library">Библиотека</a><a href="#questions">Вопросы</a><a href="#map">Карта первокурсника</a><a href="#fav">★ Избранное</a><a href="#me">Мой профиль</a><a href="#mod" id="modlink" hidden>Модерация</a><a class="btn" href="#new">Поделиться опытом</a></header>
+<div class="themes" aria-label="Цветовая тема"><button data-c="violet" title="Фиолетово-синяя" aria-label="Фиолетово-синяя" style="background:linear-gradient(135deg,#6d4aff 50%,#1668d8 50%)"></button><button data-c="gold" title="Жёлто-чёрная" aria-label="Жёлто-чёрная" style="background:linear-gradient(135deg,#ffd60a 50%,#111 50%)"></button><button data-c="green" title="Изумрудная" aria-label="Изумрудная" style="background:linear-gradient(135deg,#10b981 50%,#064e3b 50%)"></button><button data-c="red" title="Закат" aria-label="Закат" style="background:linear-gradient(135deg,#ec4899 50%,#f97316 50%)"></button><button data-c="sea" title="Морская" aria-label="Морская" style="background:linear-gradient(135deg,#22d3ee 50%,#1d4ed8 50%)"></button><button id="mode" title="Светлая или тёмная" aria-label="Светлая или тёмная тема">◐</button></div>
+<main><p class="mute" id="status" role="status">Подключаем общее хранилище…</p><div id="app"></div></main>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const TYPES=['Конспект','Объяснение','Полезная ссылка','Опыт предмета','Совет','Вопрос'];
+const BAD=/ответы (на|к) (экзамен|зач[её]т|тест)|билеты с ответами|готовы[еx] решени|решебник|закрыт\S+ методичк/i;
+const d=(id,type,subject,course,title,body,name,uc,spec)=>({id,type,subject,course,title,body,name,uc,spec,at:+id.slice(1),demo:true});
+const DEMO=[
+d('d6','Совет','Программирование',1,'Что я бы сказал себе на первом курсе','Пиши код каждый день хотя бы 20 минут. Частая ошибка: копировать решение и не разбирать его построчно. Заведи репозиторий и складывай туда все учебные проекты.','Тимур К. (демо)',3,'Программное обеспечение'),
+d('d5','Опыт предмета','Базы данных',2,'Как я готовилась к лабораторным по БД','Сначала рисовала схему таблиц на бумаге и только потом писала SQL. Сложнее всего дались JOIN: помогло проверять их на таблицах из 3–4 строк.','Алия С. (демо)',3,'Информационные системы'),
+d('d4','Объяснение','Математика',1,'Производная простыми словами','Производная показывает, как быстро меняется величина прямо сейчас. Если путь зависит от времени, то его производная — это показание спидометра.','Марк В. (демо)',2,'Программное обеспечение'),
+d('d3','Конспект','Компьютерные сети',2,'IP-адрес и маска: мой конспект','Маска делит адрес на две части: номер сети и номер устройства. /24 значит, что первые 24 бита — сеть, а для устройств остаётся 254 адреса.','Дана Р. (демо)',2,'Сетевое администрирование'),
+d('d2','Вопрос','Программирование',1,'Как перестать путаться в циклах?','Понимаю примеры на паре, но сам написать не могу. Как вы тренировались?','Саша Л. (демо)',1,'Программное обеспечение')];
+const DEMOC=[{id:'dc',post:'d2',name:'Тимур К. (демо)',body:'Проходи цикл вручную: выпиши значения переменных на каждом шаге.',at:1}];
+const DIRS=['Software','Кибербезопасность','IT-менеджмент'];
+DEMO.forEach((p,i)=>p.spec=DIRS[[0,2,0,1,0][i]]);
+const local=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+let db=null,ready=false,S={posts:local('ce-posts')||[],comments:local('ce-comments')||[],hidden:local('ce-hidden')||[],reports:local('ce-reports')||[],likes:local('ce-likes')||[]},me=local('ce-me')||{name:'',uc:1,spec:''};
+const posts=()=>[...S.posts,...DEMO].filter(p=>!S.hidden.some(h=>h.id===p.id)).sort((a,b)=>b.at-a.at);
+const comments=id=>[...S.comments,...DEMOC].filter(c=>c.post===id).sort((a,b)=>a.at-b.at);
+const uid=n=>[...n].reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,7).toString(36);
+const ulink=n=>`<a href="#user-${uid(n)}">${esc(n)}</a>`;
+const card=p=>`<a class="card" href="#post-${esc(p.id)}"><span class="tag k${+p.course||1}">${+p.course||1} курс</span><span class="mute">${esc(p.type)}</span><h3>${esc(p.title)}</h3><div class="mute">${esc(p.subject)}, ${esc(p.name)}. Ответов: ${comments(p.id).length}. 👍 ${likes(p.id)}</div></a>`;
+const list=a=>a.length?`<div class="grid">${a.map(card).join('')}</div>`:'<p class="card">Пока ничего нет. Измените запрос или <a href="#new">опубликуйте первым</a>.</p>';
+const opts=(a,v,all)=>(all?`<option value="">${all}</option>`:'')+a.map(x=>`<option${String(x)===String(v)?' selected':''}>${esc(x)}</option>`).join('');
+const subjects=()=>[...new Set(posts().map(p=>p.subject))];
+const likes=id=>S.likes.filter(l=>l.post===id).length;
+let client=local('ce-client');if(!client){client=Math.random().toString(36).slice(2,10);local('ce-client',client)}
+const MAP=[[['Основы программирования, алгоритмы, Git','циклы и функции'],['ООП, базы данных, веб-разработка','запросы JOIN и архитектура'],['Командные проекты, тестирование, практика','работа с чужим кодом']],
+[['Основы сетей, Linux, программирование','IP-адресация'],['Защита сетей, криптография','настройка оборудования'],['Анализ инцидентов, аудит, практика','чтение логов']],
+[['Основы ИТ, деловая коммуникация','выбор своей роли'],['Базы данных, бизнес-анализ','описание требований'],['Управление проектами, Agile, практика','сроки и приоритеты']]];
+let fav=local('ce-fav')||[];
+function stats(n){const mine=posts().filter(p=>p.name===n),p=mine.length,c=[...S.comments,...DEMOC].filter(x=>x.name===n).length,l=mine.reduce((a,x)=>a+likes(x.id),0),xp=p*10+c*3+l*5;
+ const L=[[100,'🏆 Легенда'],[50,'🎓 Наставник'],[20,'🤝 Помощник'],[0,'🌱 Новичок']],i=L.findIndex(x=>xp>=x[0]);return{p,c,l,xp,level:L[i][1],next:L[i-1]}}
+function badges(n){const s=stats(n),b=[[s.p>=1,'✍️ Первая публикация'],[s.p>=5,'📚 Автор конспектов и советов'],[s.c>=3,'💬 Отвечает на вопросы'],[s.l>=5,'⭐ Полезный автор']].filter(x=>x[0]);
+ return `<div class="card"><h3>${s.level}</h3><p>Очки: ${s.xp}${s.next?`. До уровня «${s.next[1]}»: ${s.next[0]-s.xp}`:''}</p>${s.next?`<progress value="${s.xp}" max="${s.next[0]}" style="width:100%;accent-color:var(--a)"></progress>`:''}<p>${b.map(x=>`<span class="tag k3">${x[1]}</span>`).join(' ')||'Значков пока нет.'}</p><p class="mute">Публикация: 10 очков, комментарий: 3, полученный лайк: 5.</p></div>`}
+const F={q:'',c:'',s:'',t:'',d:''};
+
+async function save(col,obj){
+ if(db){await db.doc(col+'/'+obj.id).set(obj)}
+ else{S[col]=[...S[col].filter(x=>x.id!==obj.id),obj];local('ce-'+col,S[col])}
+}
+const newId=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function submit(sel,fn){const f=$(sel);f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button'),o=Object.fromEntries(new FormData(f));for(const k in o)o[k]=o[k].trim();
+ const err=m=>{let x=f.querySelector('[role=alert]')||f.appendChild(document.createElement('p'));x.setAttribute('role','alert');x.textContent=m};
+ if(Object.values(o).some(v=>!v))return err('Заполните все поля.');
+ if(BAD.test(Object.values(o).join(' ')))return err('Похоже на запрещённый материал: ответы, готовые решения или закрытые методички. Расскажите о своём опыте или объясните тему своими словами.');
+ b.disabled=true;try{await fn(o)}catch(x){err('Не удалось сохранить. Возможно, у вас есть доступ только на чтение.')}b.disabled=false}}
+const who=()=>`<div class="row"><input name="name" maxlength="40" placeholder="Имя или псевдоним" value="${esc(me.name)}"><select name="uc" aria-label="Ваш курс">${[1,2,3].map(n=>`<option value="${n}"${n==me.uc?' selected':''}>Учусь на ${n} курсе</option>`).join('')}</select><select name="spec" aria-label="Направление"><option value="">Выберите направление</option>${opts(DIRS,me.spec)}</select></div>`;
+const remember=o=>{me={name:o.name,uc:+o.uc,spec:o.spec};local('ce-me',me)};
+function results(){const q=F.q.toLowerCase();$('#res').innerHTML=list(posts().filter(p=>(!F.c||p.course==F.c)&&(!F.s||p.subject===F.s)&&(!F.t||p.type===F.t)&&(!F.d||p.spec===F.d)&&[p.title,p.body,p.subject,p.name].join(' ').toLowerCase().includes(q)))}
+
+function render(){
+ const h=location.hash.slice(1)||'home',app=$('#app'),all=posts();
+ if(h==='home'){
+  app.innerHTML=`<h1>Опыт тех, кто уже прошёл этот путь</h1><p>Конспекты, советы и честные рассказы о предметах от студентов вашего колледжа.</p><p class="gen"><span class="tag k3">3 курс рассказывает</span><span class="tag k2">2 курс дополняет</span><span class="tag k1">1 курс спрашивает</span></p>
+  <form id="find" class="row"><input name="q" placeholder="Предмет, тема или слово" aria-label="Поиск"><button class="main">Найти</button></form>
+  <h2>Направления</h2><div class="grid">${DIRS.map((n,i)=>`<a class="card" href="#library" data-d="${n}"><h3>${['&lt;/&gt;','🔒','📊'][i]} ${n}</h3><span class="mute">Материалов: ${all.filter(p=>p.spec===n).length}</span></a>`).join('')}</div>
+  <h2>Популярные предметы</h2><div class="row">${subjects().map(s=>[s,all.filter(p=>p.subject===s).length]).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([s,n])=>`<button data-s="${esc(s)}">${esc(s)} (${n})</button>`).join('')}</div>
+  <h2>Советы старшекурсников</h2>${list(all.filter(p=>p.uc>1&&['Совет','Опыт предмета'].includes(p.type)).slice(0,3))}
+  <h2>Самое полезное</h2>${list(all.filter(p=>likes(p.id)).sort((a,b)=>likes(b.id)-likes(a.id)).slice(0,3))}
+  <h2>Последние публикации</h2>${list(all.slice(0,6))}`;
+  $('#find').onsubmit=e=>{e.preventDefault();Object.assign(F,{q:e.target.q.value.trim(),c:'',s:'',t:'',d:''});location.hash='library'};
+  app.querySelectorAll('[data-d]').forEach(a=>a.onclick=()=>Object.assign(F,{q:'',c:'',s:'',t:'',d:a.dataset.d}));
+  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{Object.assign(F,{q:'',c:'',t:'',d:'',s:b.dataset.s});location.hash='library'});
+ }else if(h==='library'){
+  app.innerHTML=`<h2>Библиотека знаний</h2><div class="row" id="filters"><input id="q" placeholder="Поиск по темам и словам" aria-label="Поиск" value="${esc(F.q)}"><select id="c" aria-label="Курс"><option value="">Все курсы</option>${[1,2,3].map(n=>`<option value="${n}"${F.c==n?' selected':''}>${n} курс</option>`).join('')}</select><select id="d" aria-label="Направление">${opts(DIRS,F.d,'Все направления')}</select><select id="s" aria-label="Предмет">${opts(subjects(),F.s,'Все предметы')}</select><select id="t" aria-label="Тип">${opts(TYPES,F.t,'Все типы')}</select></div><div id="res" style="margin-top:14px"></div>`;
+  $('#filters').oninput=e=>{F[e.target.id]=e.target.value;results()};results();
+ }else if(h==='questions'){
+  app.innerHTML=`<h2>Вопросы и ответы</h2><p><a class="btn" href="#new" id="ask">Задать вопрос</a></p>${list(all.filter(p=>p.type==='Вопрос'))}`;
+  $('#ask').onclick=()=>F.ask=true;
+ }else if(h==='new'){
+  const t=F.ask?'Вопрос':'';F.ask=false;
+  app.innerHTML=`<h2>Поделиться опытом или спросить</h2><p class="mute">Только своё: конспекты, объяснения, опыт. Нельзя: закрытые методички, ответы на экзамены, готовые решения запрещённых заданий. Не указывайте личные данные.</p><form id="f">${who()}<div class="row"><select name="type" aria-label="Тип">${opts(TYPES,t)}</select><input name="subject" maxlength="60" placeholder="Предмет" list="sl"><datalist id="sl">${opts(subjects())}</datalist><select name="course" aria-label="Курс предмета"><option value="1">Для 1 курса</option><option value="2">Для 2 курса</option><option value="3">Для 3 курса</option></select></div><input name="title" maxlength="120" placeholder="Заголовок"><textarea name="body" maxlength="8000" placeholder="Текст. Ссылку можно вставить прямо сюда"></textarea><label class="c"><input type="checkbox" required>Это мои слова, и материал не нарушает правила колледжа</label><button class="main">Опубликовать</button></form>`;
+  submit('#f',async o=>{remember(o);const p={...o,id:newId(),course:+o.course,uc:+o.uc,at:Date.now()};await save('posts',p);party();location.hash='post-'+p.id});
+ }else if(h.startsWith('post-')){
+  const p=all.find(x=>x.id===h.slice(5));
+  if(!p){app.innerHTML='<p class="card">Публикация не найдена или скрыта модератором. <a href="#library">В библиотеку</a></p>';return}
+  const body=esc(p.body).replace(/https:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
+  app.innerHTML=`<article class="card"><span class="tag k${+p.course||1}">${+p.course||1} курс</span><span class="mute">${esc(p.type)}, ${esc(p.subject)}</span><h2>${esc(p.title)}</h2><p class="mute">${ulink(p.name)} (${stats(p.name).level}), ${+p.uc||1} курс, ${esc(p.spec)}</p><p class="text">${body}</p><button id="like" class="main">👍 Мне помогло: ${likes(p.id)}</button> <button id="star"></button> <button id="rep">Пожаловаться</button></article><h2>Ответы и комментарии</h2>${comments(p.id).map(c=>`<div class="card" style="margin-bottom:8px">${ulink(c.name)}<div class="text">${esc(c.body)}</div></div>`).join('')}<form id="f">${who()}<textarea name="body" maxlength="2000" placeholder="Ваш ответ или совет"></textarea><button class="main">Отправить</button></form>`;
+  const lid=p.id+'-'+client,lb=$('#like');lb.disabled=S.likes.some(l=>l.id===lid);lb.onclick=async()=>{const n=likes(p.id)+1;lb.disabled=true;try{await save('likes',{id:lid,post:p.id});lb.textContent='👍 Мне помогло: '+n}catch(e){lb.textContent='Нет права на запись'}};
+  const st=$('#star'),label=()=>st.textContent=fav.includes(p.id)?'★ В избранном':'☆ В избранное';label();st.onclick=()=>{fav=fav.includes(p.id)?fav.filter(x=>x!==p.id):[...fav,p.id];local('ce-fav',fav);label()};
+  $('#rep').onclick=e=>{const b=e.target;b.outerHTML='<form id="rf"><input name="reason" maxlength="300" placeholder="Что не так с публикацией?"><button>Отправить жалобу</button></form>';submit('#rf',async o=>{await save('reports',{id:newId(),post:p.id,reason:o.reason});$('#rf').textContent='Жалоба отправлена модератору.'})};
+  submit('#f',async o=>{remember(o);await save('comments',{id:newId(),post:p.id,name:o.name,body:o.body,uc:+o.uc,spec:o.spec,at:Date.now()});render()});
+ }else if(h==='me'||h.startsWith('user-')){
+  const name=h==='me'?me.name:[...all,...S.comments,...DEMOC].map(x=>x.name).find(n=>uid(n)===h.slice(5));
+  const mine=all.filter(p=>p.name===name),info=h==='me'?me:mine[0]||S.comments.find(c=>c.name===name);
+  app.innerHTML=(h==='me'?`<h2>Мой профиль</h2><form id="f">${who()}<button class="main">Сохранить профиль</button></form>`:'')+(name?`<h2>${esc(name)}</h2><p class="mute">${+info?.uc||1} курс. ${esc(info?.spec)}</p>${badges(name)}<br>${list(mine)}`:'');
+  if(h==='me')submit('#f',async o=>{remember(o);render()});
+ }else if(h==='map'){
+  app.innerHTML='<h2>Карта первокурсника</h2><p class="mute">Примерный путь. Сверьтесь с учебным планом своего колледжа.</p>'+DIRS.map((n,i)=>`<h2>${n}</h2><div class="grid">${MAP[i].map((t,j)=>`<div class="card"><span class="tag k${j+1}">${j+1} курс</span><p>${t[0]}</p><p class="mute">Где трудно: ${t[1]}</p></div>`).join('')}</div>`).join('');
+ }else if(h==='fav'){
+  app.innerHTML='<h2>Избранное</h2>'+(fav.length?list(all.filter(p=>fav.includes(p.id))):'<p class="card">Откройте публикацию и нажмите «☆ В избранное».</p>');
+ }else if(h==='mod'){
+  app.innerHTML='<h2>Жалобы</h2>'+(S.reports.map(r=>{const p=all.find(x=>x.id===r.post);return p?`<div class="card" style="margin-bottom:8px"><a href="#post-${esc(p.id)}">${esc(p.title)}</a><p>${esc(r.reason)}</p><button data-h="${esc(p.id)}">Скрыть публикацию</button></div>`:''}).join('')||'<p>Открытых жалоб нет.</p>');
+  app.querySelectorAll('[data-h]').forEach(b=>b.onclick=async()=>{try{await save('hidden',{id:b.dataset.h});render()}catch(e){b.textContent='Скрывать может только модератор'}});
+ }else location.hash='home';
+}
+// не перерисовываем формы, пока человек печатает
+function refresh(){const h=location.hash.slice(1);if(h==='library'&&$('#res'))results();else if(!$('#app textarea')&&!$('#app form:not(#find)')&&!document.activeElement.matches('input'))render()}
+function party(){for(let i=0;i<70;i++){const e=document.createElement('i');e.className='confetti';e.style.cssText=`left:${Math.random()*98}%;background:hsl(${Math.random()*360} 90% 60%);animation-delay:${Math.random()*.5}s`;document.body.append(e);setTimeout(()=>e.remove(),2600)}}
+addEventListener('pointermove',e=>{const c=e.target.closest?.('a.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')});
+const root=document.documentElement;
+function theme(c,m){root.dataset.c=c;root.dataset.theme=m;local('ce-theme',[c,m]);document.querySelectorAll('.themes [data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c))}
+const saved=local('ce-theme')||['violet',matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'];theme(...saved);
+document.querySelectorAll('.themes [data-c]').forEach(b=>b.onclick=()=>theme(b.dataset.c,b.dataset.c==='gold'?'dark':root.dataset.theme));
+$('#mode').onclick=()=>theme(root.dataset.c,root.dataset.theme==='dark'?'light':'dark');
+const cv=document.createElement('canvas'),cx=cv.getContext('2d');cv.setAttribute('aria-hidden','true');cv.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;z-index:-2;pointer-events:none';document.body.prepend(cv);
+let mx=-999,my=-999,sx=-999,sy=-999;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const aim=e=>{mx=e.clientX;my=e.clientY};addEventListener('pointermove',aim);addEventListener('pointerdown',aim);document.addEventListener('pointerleave',()=>{mx=my=-999});
+function dots(){const w=cv.clientWidth,h=cv.clientHeight,r=devicePixelRatio||1;if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}
+ cx.setTransform(r,0,0,r,0,0);cx.clearRect(0,0,w,h);if(!still){sx+=(mx-sx)*.2;sy+=(my-sy)*.2}cx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--a');
+ for(let x=13;x<w;x+=26)for(let y=13;y<h;y+=26){const k=Math.max(0,1-Math.hypot(x-sx,y-sy)/150),up=k*k*18;
+  if(up>1){cx.globalAlpha=.18*k;cx.beginPath();cx.arc(x,y,1.5,0,7);cx.fill()}
+  cx.globalAlpha=.35+.65*k;cx.beginPath();cx.arc(x,y-up,1.3+3*k*k,0,7);cx.fill()}
+ requestAnimationFrame(dots)}
+dots();
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+render();
+(async()=>{
+ try{db=window.claude?await claude.use('db'):null}catch(e){}
+ if(!db){$('#status').textContent='Демо-режим: данные сохраняются только в этом браузере.';$('#modlink').hidden=false;return}
+ $('#status').textContent='';
+ S={posts:[],comments:[],hidden:[],reports:[],likes:[]};
+ for(const col of Object.keys(S))db.collection(col).onSnapshot(q=>{S[col]=q.docs.map(x=>x.data());if(col==='reports')$('#modlink').hidden=false;refresh()},()=>{if(col!=='reports')$('#status').textContent='Не удалось загрузить общие данные.'});
+})();
+</script>
+</body>
+</html>
